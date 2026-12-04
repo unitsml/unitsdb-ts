@@ -10,6 +10,18 @@ export interface Identifier {
 export interface LocalizedString {
   lang: string;
   value: string;
+  primary?: boolean;
+}
+
+/** Names for one language, in dataset order. */
+export function namesFor(names: LocalizedString[] | undefined, lang = "en"): LocalizedString[] {
+  return (names ?? []).filter((name) => name.lang === lang);
+}
+
+/** The primary name for one language: an explicit primary wins, otherwise the first. */
+export function primaryName(names: LocalizedString[] | undefined, lang = "en"): LocalizedString | undefined {
+  const localized = namesFor(names, lang);
+  return localized.find((name) => name.primary) ?? localized[0];
 }
 export interface UnitSymbol {
   id?: string;
