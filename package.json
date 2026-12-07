@@ -15,8 +15,9 @@
     }
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
+    "build": "node scripts/embed-dataset.mjs && tsc -p tsconfig.json",
     "prepare": "npm run build",
+    "pretest": "npm run build",
     "test": "node --test",
     "test:package": "npm run build && node scripts/smoke-package.mjs",
     "dataset": "ruby scripts/build-dataset.rb > /dev/null && cp /tmp/unitsdb-ts.json src/data/unitsdb.json"

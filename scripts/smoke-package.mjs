@@ -24,7 +24,15 @@ try {
     join(workspace, packed[0].filename)], { cwd: consumer, stdio: "pipe" });
   writeFileSync(join(consumer, "smoke.mjs"), `
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { Unitsdb } from "unitsdb";
+
+// The package must load in a runtime's own module loader, with no bundler:
+// no import attributes, and the dataset present as a module and as data.
+const source = readFileSync(new URL("node_modules/unitsdb/dist/index.js", import.meta.url), "utf8");
+assert.doesNotMatch(source, /\b(?:with|assert)\s*\{\s*type\s*:/, "dist/index.js needs an import attribute");
+assert.ok(readFileSync(new URL("node_modules/unitsdb/dist/data/unitsdb.js", import.meta.url)).length > 100_000);
+assert.ok(readFileSync(new URL("node_modules/unitsdb/dist/data/unitsdb.json", import.meta.url)).length > 100_000);
 
 const metre = Unitsdb.findById("NISTu1");
 assert.ok(metre, "the packed package must contain the units dataset");

@@ -1,7 +1,9 @@
 // UnitsDB data access for the unitsml model: finders and record
 // accessors over the vendored dataset (built from unitsml/unitsdb
 // releases; see data/README in the unitsdb repo for the schema).
-import dataset from "./data/unitsdb.json" with { type: "json" };
+// A .ts specifier: the generated module must resolve for Node's own
+// type-stripped runs (the tests) as well as for the compile.
+import dataset from "./data/unitsdb.ts";
 
 export interface Identifier {
   type: string;
