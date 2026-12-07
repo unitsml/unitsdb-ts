@@ -160,7 +160,7 @@ dimensions = db.dimensions.map do |d|
     h[key.to_s] = {
       symbol: v.symbol,
       power: v.power,
-      symbols: v.symbols&.map { |s| { id: s.id, ascii: s.ascii, unicode: s.unicode, latex: s.latex, html: s.html } },
+      symbols: v.symbols&.map { |s| { id: s.id, ascii: s.ascii, unicode: s.unicode, latex: s.latex, html: s.html, mathml: s.mathml } },
     }
   end
   h

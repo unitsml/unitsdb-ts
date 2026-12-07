@@ -155,3 +155,20 @@ test("search supports the documented text shorthand and existing parameter objec
   assert.deepEqual(Unitsdb.search(""), []);
 });
 
+
+test("every dimension component symbol carries its MathML fragment", () => {
+  // unitsml-ruby's Dimension#to_mathml parses this fragment through the mml
+  // gem; the projection must not drop it (unitsml-ts#2 render parity).
+  const checked = { symbols: 0 };
+  for (const dim of Unitsdb.dimensions) {
+    for (const value of Object.values(dim)) {
+      if (value === null || typeof value !== "object") continue;
+      for (const symbol of ((value as { symbols?: UnitSymbol[] }).symbols ?? [])) {
+        if (symbol.id === undefined) continue;
+        assert.match(symbol.mathml ?? "", /^<mi\b/, `${symbol.id}: missing mathml`);
+        checked.symbols += 1;
+      }
+    }
+  }
+  assert.ok(checked.symbols > 0, "no dimension symbols found");
+});
