@@ -18,6 +18,23 @@ This is an ES module package. Importing `Unitsdb` loads the bundled dataset
 and builds its lookup indexes immediately; no separate data download or
 initialization call is needed.
 
+## Loading without a bundler
+
+The dataset ships in two shapes: `dist/data/unitsdb.js`, the module
+`dist/index.js` imports, and `dist/data/unitsdb.json`, the data file. No
+import attributes are involved, so a runtime's own module loader loads the
+package as-is. That matters on workerd, Cloudflare Workers' runtime: it
+rejects import attributes it was not told to expect — and the package failed
+to load under `@cloudflare/vitest-pool-workers` with the dependency left
+external (`Unrecognized import attributes specified`) until the dataset was
+imported as a JSON module.
+
+`src/data/unitsdb.json` stays the generated source; the build writes
+`src/data/unitsdb.ts` from it (gitignored) so `src/index.ts` can import the
+data as a module. `npm test` builds first and asserts that the module, the
+JSON file and both built outputs carry the same data, and that no emitted
+file needs an import attribute.
+
 ## Dataset provenance
 
 `src/data/unitsdb.json` is generated from the unitsdb YAML releases by
