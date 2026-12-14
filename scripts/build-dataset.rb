@@ -114,7 +114,9 @@ units = db.units.map do |u|
     quantity_references: u.quantity_references&.map { |r| quantity_reference(r) },
   }
   if (cc = u.canonical_conversion)
-    if absent?(cc.factor) || absent?(cc.root_units)
+    # root_units is required but may be empty: a dimensionless target
+    # (percent, permille) carries an empty composition.
+    if absent?(cc.factor) || cc.root_units.nil?
       raise ProjectionError,
             "units #{label(u)}: canonical_conversion requires factor and root_units"
     end
@@ -125,6 +127,9 @@ units = db.units.map do |u|
   end
   # Schema fields beyond the original projection (additive keys).
   h[:short] = u.short
+  # "historic" marks a dated realization carrying the symbol of the unit
+  # in force; absent means current. Needs unitsdb >= 2.2.17 to load.
+  h[:status] = u.status
   h[:root] = u.root
   h[:prefixed] = u.prefixed
   h[:root_units] = u.root_units&.map { |r| unit_ref_pair(r) }

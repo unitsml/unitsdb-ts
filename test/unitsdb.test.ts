@@ -172,3 +172,15 @@ test("every dimension component symbol carries its MathML fragment", () => {
   }
   assert.ok(checked.symbols > 0, "no dimension symbols found");
 });
+
+test("a symbol resolves to the unit in force, never a historic realization", () => {
+  const nist = (unit: typeof Unitsdb.units[number] | undefined) =>
+    unit?.identifiers?.find((identifier) => identifier.type === "nist")?.id;
+
+  assert.equal(Unitsdb.findUnitBySymbolId("m")?.short, "meter");
+  assert.equal(nist(Unitsdb.findUnitBySymbolId("m")), "NISTu1");
+  assert.equal(Unitsdb.findUnitByName("m")?.short, "meter");
+  for (const short of ["meter_1889", "meter_1983", "kelvin_1967"]) {
+    assert.equal(Unitsdb.units.find((unit) => unit.short === short)?.status, "historic");
+  }
+});
