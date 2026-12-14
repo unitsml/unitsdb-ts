@@ -76,6 +76,9 @@ export interface UnitRecord {
   quantity_references?: QuantityReferenceRef[];
   canonical_conversion?: CanonicalConversion;
   short?: string | null;
+  /** "historic" marks a dated realization carrying the symbol of the unit
+   * in force; absent means current. */
+  status?: "current" | "historic";
   root?: boolean | null;
   prefixed?: boolean | null;
   root_units?: RootUnitRef[] | null;
@@ -155,7 +158,9 @@ export interface DatasetProvenance {
   counts: Record<string, number>;
 }
 
-const units = dataset.units as UnitRecord[];
+// The JSON's inferred literal type (nulls for absent optional fields)
+// no longer overlaps UnitRecord enough for a direct cast.
+const units = dataset.units as unknown as UnitRecord[];
 const prefixes = dataset.prefixes as PrefixRecord[];
 const dimensions = dataset.dimensions as DimensionRecord[];
 const quantities = dataset.quantities as QuantityRecord[];
@@ -163,8 +168,16 @@ const currencies = dataset.currencies as CurrencyRecord[];
 const scales = dataset.scales as ScaleRecord[];
 const provenance = dataset.provenance as DatasetProvenance;
 
+// A dated realization of a unit (unitsdb `status: "historic"`) carries
+// the symbol of the unit it realized. The map's last write wins, so the
+// historic entries write first and the units in force overwrite them in
+// dataset order — which keeps the order among the current entries.
+const historicFirstUnits = [
+  ...units.filter((unit) => unit.status === "historic"),
+  ...units.filter((unit) => unit.status !== "historic"),
+];
 const unitsBySymbolId = new Map<string, UnitRecord>();
-for (const unit of units) {
+for (const unit of historicFirstUnits) {
   for (const symbol of unit.symbols ?? []) {
     if (symbol.id !== undefined && symbol.id !== null) {
       unitsBySymbolId.set(symbol.id, unit);
