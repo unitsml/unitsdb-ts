@@ -41,7 +41,7 @@ file needs an import attribute.
 `scripts/build-dataset.rb` (run it with unitsdb-ruby loadable;
 `ruby scripts/build-dataset.rb DATA_DIR OUT` takes a unitsdb checkout,
 `npm run dataset` copies the default output into place). The current
-dataset is pinned to the unitsdb v2.2.4 release (schema 2.2.0; units carry
+dataset is pinned to the unitsdb v2.2.5 release (schema 2.2.0; units carry
 `status`, so a dated realization never wins the symbol of the unit in force).
 
 The generator refuses rather than guessing: every field the release
