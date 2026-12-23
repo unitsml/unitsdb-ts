@@ -137,6 +137,15 @@ export interface ScaleRecord {
   /** Operations the scale permits (addition, subtraction, scaling, ...). */
   operations?: string[] | null;
 }
+export interface UnitSystemRecord {
+  identifiers?: Identifier[];
+  names?: LocalizedString[];
+  short?: string | null;
+  /** Whether units of this system are acceptable for use (e.g. the
+   * non-SI "not acceptable" system is false). */
+  acceptable?: boolean | null;
+  references?: ExternalReference[] | null;
+}
 /** Which unitsdb release the bundled dataset was projected from, and by
  * which generator — written by scripts/build-dataset.rb. Digests are sha256
  * of the file text with CRLF normalized to LF. */
@@ -166,6 +175,7 @@ const dimensions = dataset.dimensions as DimensionRecord[];
 const quantities = dataset.quantities as QuantityRecord[];
 const currencies = dataset.currencies as CurrencyRecord[];
 const scales = dataset.scales as ScaleRecord[];
+const unitSystems = dataset.unit_systems as unknown as UnitSystemRecord[];
 const provenance = dataset.provenance as DatasetProvenance;
 
 // A dated realization of a unit (unitsdb `status: "historic"`) carries
@@ -210,6 +220,22 @@ for (const scale of scales) {
     }
   }
 }
+// Unit-system references use both identifier ids ("SI_base", "us:iso-4217")
+// and the short name ("si-base"); resolve either, first record wins.
+const unitSystemsByIdentifier = new Map<string, UnitSystemRecord>();
+const unitSystemsByShort = new Map<string, UnitSystemRecord>();
+for (const unitSystem of unitSystems) {
+  for (const identifier of unitSystem.identifiers ?? []) {
+    if (!unitSystemsByIdentifier.has(identifier.id)) {
+      unitSystemsByIdentifier.set(identifier.id, unitSystem);
+    }
+  }
+  if (unitSystem.short && !unitSystemsByShort.has(unitSystem.short)) {
+    unitSystemsByShort.set(unitSystem.short, unitSystem);
+  }
+}
+const findUnitSystem = (id: string): UnitSystemRecord | undefined =>
+  unitSystemsByIdentifier.get(id) ?? unitSystemsByShort.get(id);
 const prefixesBySymbolName = new Map<string, PrefixRecord>();
 for (const prefix of prefixes) {
   for (const symbol of prefix.symbols ?? []) {
@@ -306,6 +332,27 @@ const database = {
   unitScale(unit: UnitRecord): ScaleRecord | undefined {
     const id = unit.scale_reference?.id;
     return id === undefined ? undefined : scalesByIdentifier.get(id);
+  },
+
+  unitSystems,
+
+  /** A unit system by identifier ("SI_base", "us:si-base") or short name
+   * ("si-base"). */
+  findUnitSystemById(id: string): UnitSystemRecord | undefined {
+    return findUnitSystem(id);
+  },
+
+  /** The unit systems a unit's or currency's unit_system_reference names,
+   * in reference order. */
+  unitSystemsFor(
+    record: { unit_system_reference?: Identifier[] },
+  ): UnitSystemRecord[] {
+    const resolved: UnitSystemRecord[] = [];
+    for (const reference of record.unit_system_reference ?? []) {
+      const unitSystem = findUnitSystem(reference.id);
+      if (unitSystem !== undefined) resolved.push(unitSystem);
+    }
+    return resolved;
   },
 
   /** Release/generator provenance of the bundled dataset. */

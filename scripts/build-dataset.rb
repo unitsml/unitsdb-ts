@@ -187,6 +187,18 @@ quantities = db.quantities.map do |q|
   }
 end
 
+unit_system_required = schema_required("unit_systems", "UnitSystem")
+unit_systems = db.unit_systems.map do |us|
+  check_required!("unit_systems", us, unit_system_required)
+  {
+    identifiers: ids(us.identifiers),
+    names: names(us.names),
+    short: us.short,
+    acceptable: us.acceptable,
+    references: refs(us.references),
+  }
+end
+
 currency_required = schema_required("currencies", "Currency")
 currencies = db.currencies.map do |c|
   check_required!("currencies", c, currency_required)
@@ -260,10 +272,11 @@ provenance = {
     lutaml_model: lutaml_version,
   },
   counts: { units: units.size, prefixes: prefixes.size, dimensions: dimensions.size,
-            quantities: quantities.size, currencies: currencies.size, scales: scales.size },
+            quantities: quantities.size, unit_systems: unit_systems.size,
+            currencies: currencies.size, scales: scales.size },
 }
 
 File.write(OUT, JSON.generate({ units: units, prefixes: prefixes, dimensions: dimensions,
-                                quantities: quantities, currencies: currencies,
-                                scales: scales, provenance: provenance }))
+                                quantities: quantities, unit_systems: unit_systems,
+                                currencies: currencies, scales: scales, provenance: provenance }))
 puts provenance[:counts].map { |k, v| "#{k}=#{v}" }.join(" ")

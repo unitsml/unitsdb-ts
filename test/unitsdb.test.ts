@@ -184,3 +184,56 @@ test("a symbol resolves to the unit in force, never a historic realization", () 
     assert.equal(Unitsdb.units.find((unit) => unit.short === short)?.status, "historic");
   }
 });
+
+test("unit systems are bundled and resolve by identifier or short name", () => {
+  assert.equal(Unitsdb.unitSystems.length, 8);
+  const siBase = Unitsdb.findUnitSystemById("SI_base");
+  assert.ok(siBase);
+  assert.equal(siBase.short, "si-base");
+  assert.equal(siBase.acceptable, true);
+  assert.equal(unitEnName(siBase as never), "SI base units");
+  assert.ok(siBase.identifiers?.some((i) => i.type === "nist" && i.id === "SI_base"));
+  assert.ok(siBase.identifiers?.some((i) => i.type === "unitsml" && i.id === "us:si-base"));
+  assert.ok(
+    siBase.references?.some(
+      (r) => r.authority === "qudt" && r.uri === "http://qudt.org/vocab/sou/SI",
+    ),
+  );
+  assert.equal(Unitsdb.findUnitSystemById("us:si-base"), siBase);
+  assert.equal(Unitsdb.findUnitSystemById("si-base"), siBase);
+  assert.equal(Unitsdb.findUnitSystemById("no-such-system"), undefined);
+  const iso4217 = Unitsdb.findUnitSystemById("us:iso-4217");
+  assert.equal(iso4217?.short, "iso-4217");
+  assert.equal(iso4217?.acceptable, false);
+  assert.equal(Unitsdb.findUnitSystemById("iso-4217"), iso4217);
+  assert.equal(Unitsdb.findUnitSystemById("non-SI_not_acceptable")?.acceptable, false);
+});
+
+test("every unit and currency unit_system_reference resolves", () => {
+  for (const unit of Unitsdb.units) {
+    const refs = unit.unit_system_reference ?? [];
+    assert.ok(refs.length > 0, `unit ${unitNistId(unit)} has no unit_system_reference`);
+    assert.equal(
+      Unitsdb.unitSystemsFor(unit).length,
+      refs.length,
+      `unresolved unit system for ${unitNistId(unit)}`,
+    );
+  }
+  for (const currency of Unitsdb.currencies) {
+    const refs = currency.unit_system_reference ?? [];
+    assert.ok(refs.length > 0, `currency ${unitEnName(currency as never)} has no unit_system_reference`);
+    assert.equal(Unitsdb.unitSystemsFor(currency).length, refs.length);
+  }
+  assert.deepEqual(
+    Unitsdb.unitSystemsFor(Unitsdb.findUnitBySymbolId("m")!).map((s) => s.short),
+    ["si-base"],
+  );
+  assert.deepEqual(
+    Unitsdb.unitSystemsFor(Unitsdb.findUnitBySymbolId("rem")!).map((s) => s.short),
+    ["nonsi-nist-acceptable", "nonsi-unacceptable"],
+  );
+  assert.deepEqual(
+    Unitsdb.unitSystemsFor(Unitsdb.findCurrencyByCode("EUR")!).map((s) => s.short),
+    ["iso-4217"],
+  );
+});
