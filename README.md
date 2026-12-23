@@ -1,7 +1,7 @@
 # unitsdb
 
 UnitsDB in TypeScript: typed access to the units database — units,
-prefixes, dimensions, quantities, currencies — generated from
+prefixes, dimensions, quantities, unit systems, currencies — generated from
 [unitsml/unitsdb](https://github.com/unitsml/unitsdb) releases.
 
 The native replacement for the retired Opal-compiled `@unitsml/unitsdb`;
@@ -49,12 +49,14 @@ schema marks required must be present, loader errors abort the build, and
 the YAML files must agree on one schema version. The dataset records its
 own `provenance` — data repository/commit/tag/schema version, per-file
 sha256 digests, generator digest and loader versions — exposed as
-`Unitsdb.provenance`. The tests fail if the generator changes without the
+`Unitsdb.provenance`. The tests pin the release tag, commit, per-file digests
+and collection counts to v2.2.7 and fail if the generator changes without the
 dataset being regenerated.
 
 Units carry the schema 2.2.0 fields `canonical_conversion` (exact
 factor/offset strings and root units), `root_units`, `scale_reference`
-and external `references`; the `scales` registry is bundled too.
+and external `references`; the `scales` and `unit_systems` registries are
+bundled too.
 
 ## API
 
@@ -69,6 +71,9 @@ Unitsdb.findDimensionByVector("::::::1:"); // mass exponent vector
 Unitsdb.findQuantityById("q:frequency"); // resolves q: and NIST ids
 Unitsdb.findCurrencyByCode("EUR");   // Euro
 Unitsdb.findCurrencyByNumeric(978);  // Euro
+Unitsdb.unitSystems;                 // the 8 unit systems
+Unitsdb.findUnitSystemById("SI_base"); // by identifier or short name
+Unitsdb.unitSystemsFor(Unitsdb.findUnitBySymbolId("m")!); // [SI base]
 ```
 
 Finders mirror the unitsml-ruby wrappers: units resolve through symbol
