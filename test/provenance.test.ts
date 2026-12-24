@@ -8,8 +8,8 @@ import { Unitsdb, unitNistId } from "../src/index.ts";
 // from another tag/commit (or a changed projection) must update this pin;
 // otherwise these assertions fail CI before drift ships.
 const PINNED = {
-  tag: "v2.2.7",
-  commit: "8f87f143f51c01096add553401904c8bb8697e16",
+  tag: "v2.2.8",
+  commit: "2b460e97dba8690cc65964599e1f68c01bbdd3b1",
   schemaVersion: "2.2.0",
   counts: {
     units: 445,
@@ -27,7 +27,7 @@ const PINNED = {
     "quantities.yaml": "sha256:821769aff084c7d6d4269195106961da63c43cf977e5a811ec14a42da6b014a6",
     "scales.yaml": "sha256:30cacb5692dcd998c46d5400ba856b8588c7f5c5d4349aaea4543ee5e277e5d1",
     "unit_systems.yaml": "sha256:be235beedc5c372f7fd47407e631af8750d2547c5e32a3c5e1c636ea9879d669",
-    "units.yaml": "sha256:871fac96c4a80e064558c58b23419dc035f3093981833fa16721adc9acba6490",
+    "units.yaml": "sha256:f0c1c8e9e311a69cc48607421846b5b4575ab29dd6de614c5fdecd8c8bc5a79d",
   },
 } as const;
 
