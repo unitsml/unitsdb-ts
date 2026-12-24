@@ -252,7 +252,7 @@ unless commit&.match?(/\A\h{40}\z/)
 end
 tag = ENV.key?("UNITSDB_DATA_TAG") ? ENV["UNITSDB_DATA_TAG"] : git("describe", "--tags", "--exact-match", "HEAD")
 
-lutaml_version = Gem.loaded_specs["lutaml-model"]&.version&.to_s
+lutaml_version = Gem.loaded_specs["lutaml"]&.version&.to_s
 unitsdb_version = Gem.loaded_specs["unitsdb"]&.version&.to_s || Unitsdb::VERSION
 
 provenance = {
