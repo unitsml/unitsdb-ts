@@ -4,7 +4,7 @@ UnitsDB in TypeScript: typed access to the units database — units,
 prefixes, dimensions, quantities, unit systems, currencies — generated from
 [unitsml/unitsdb](https://github.com/unitsml/unitsdb) releases.
 
-The native replacement for the retired Opal-compiled `@unitsml/unitsdb`;
+The native replacement for the retired `@unitsml/unitsdb`;
 [the `unitsml-ts` stack](https://github.com/unitsml/unitsml-ts) consumes
 this package for all unitsdb resolution.
 
