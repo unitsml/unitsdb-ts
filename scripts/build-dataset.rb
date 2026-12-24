@@ -269,7 +269,7 @@ provenance = {
     script_digest: text_digest(__FILE__),
     helper_digest: text_digest(File.join(__dir__, "projection-helpers.rb")),
     unitsdb_ruby: unitsdb_version,
-    lutaml_model: lutaml_version,
+    lutaml: lutaml_version,
   },
   counts: { units: units.size, prefixes: prefixes.size, dimensions: dimensions.size,
             quantities: quantities.size, unit_systems: unit_systems.size,
