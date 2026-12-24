@@ -162,7 +162,7 @@ export interface DatasetProvenance {
     script: string;
     script_digest: string;
     unitsdb_ruby: string;
-    lutaml_model: string | null;
+    lutaml: string | null;
   };
   counts: Record<string, number>;
 }

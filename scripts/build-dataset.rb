@@ -252,7 +252,7 @@ unless commit&.match?(/\A\h{40}\z/)
 end
 tag = ENV.key?("UNITSDB_DATA_TAG") ? ENV["UNITSDB_DATA_TAG"] : git("describe", "--tags", "--exact-match", "HEAD")
 
-lutaml_version = Gem.loaded_specs["lutaml-model"]&.version&.to_s
+lutaml_version = Gem.loaded_specs["lutaml"]&.version&.to_s
 unitsdb_version = Gem.loaded_specs["unitsdb"]&.version&.to_s || Unitsdb::VERSION
 
 provenance = {
@@ -269,7 +269,7 @@ provenance = {
     script_digest: text_digest(__FILE__),
     helper_digest: text_digest(File.join(__dir__, "projection-helpers.rb")),
     unitsdb_ruby: unitsdb_version,
-    lutaml_model: lutaml_version,
+    lutaml: lutaml_version,
   },
   counts: { units: units.size, prefixes: prefixes.size, dimensions: dimensions.size,
             quantities: quantities.size, unit_systems: unit_systems.size,
