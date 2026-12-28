@@ -52,6 +52,17 @@ export interface CanonicalConversion {
   offset?: string;
   root_units: RootUnitRef[];
 }
+/** Schema 2.3.0 logarithmic conversion: the level L in this unit and the
+ * linear value x satisfy L = coefficient * log_base(x / x0), x = x0 *
+ * base^(L / coefficient), with x0 = reference_value * reference_unit (a
+ * dimensionless ratio when reference_unit is absent). */
+export interface LogarithmicConversion {
+  base: string;
+  kind: string;
+  coefficient: string;
+  reference_unit?: { id: string };
+  reference_value?: string;
+}
 /** An external reference (si-digital-framework, qudt, ucum, ...). */
 export interface ExternalReference {
   type: string;
@@ -75,6 +86,7 @@ export interface UnitRecord {
   dimension_reference?: { id: string } | null;
   quantity_references?: QuantityReferenceRef[];
   canonical_conversion?: CanonicalConversion;
+  logarithmic_conversion?: LogarithmicConversion;
   short?: string | null;
   /** "historic" marks a dated realization carrying the symbol of the unit
    * in force; absent means current. */

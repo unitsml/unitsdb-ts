@@ -8,11 +8,11 @@ import { Unitsdb, unitNistId } from "../src/index.ts";
 // from another tag/commit (or a changed projection) must update this pin;
 // otherwise these assertions fail CI before drift ships.
 const PINNED = {
-  tag: "v2.2.8",
-  commit: "2b460e97dba8690cc65964599e1f68c01bbdd3b1",
-  schemaVersion: "2.2.0",
+  tag: "v2.2.9",
+  commit: "f15a4c7c18a72d410157577a62d7287c74cc8b76",
+  schemaVersion: "2.3.0",
   counts: {
-    units: 445,
+    units: 448,
     prefixes: 33,
     dimensions: 93,
     quantities: 202,
@@ -21,13 +21,13 @@ const PINNED = {
     unit_systems: 8,
   },
   files: {
-    "currencies.yaml": "sha256:f289e1e2034d3dad2addc8d8bc932a6a706bd05264f9ec0740ef8b29b67db1a6",
-    "dimensions.yaml": "sha256:26138cd81460e7d40c2116c2a44ad2d61a8ce7b9e1d47f4a4b484e0ad569c88c",
-    "prefixes.yaml": "sha256:249bab11534af4a01f5ba754457c23beff4290ec373b646e48a140c5faf45637",
-    "quantities.yaml": "sha256:821769aff084c7d6d4269195106961da63c43cf977e5a811ec14a42da6b014a6",
-    "scales.yaml": "sha256:30cacb5692dcd998c46d5400ba856b8588c7f5c5d4349aaea4543ee5e277e5d1",
-    "unit_systems.yaml": "sha256:be235beedc5c372f7fd47407e631af8750d2547c5e32a3c5e1c636ea9879d669",
-    "units.yaml": "sha256:f0c1c8e9e311a69cc48607421846b5b4575ab29dd6de614c5fdecd8c8bc5a79d",
+    "currencies.yaml": "sha256:8c1a5c6409bca02967af255c9bd99ac1ab21d6373f173c7ee92f0c8db1f14c93",
+    "dimensions.yaml": "sha256:7d14b81ecf49f9471d93f4ce9c5d6f1519d2462bf155b200a4fd4c20c65d9264",
+    "prefixes.yaml": "sha256:26cde184e53506777a82aa1011c88f7f5d6cdf314b3df49afd01a21ed7d7229c",
+    "quantities.yaml": "sha256:c53b0c81b94ef26d61a5c8d7cec1373b2f7a4f3136b12d5accab364ec649e770",
+    "scales.yaml": "sha256:3e0939f0a544ef69619c3e9717043fffcea0cedf85b45d8dbdc19b4f5bf22dd5",
+    "unit_systems.yaml": "sha256:a6a1490501744402129cffb96e9bbad47952dfe7a486964c3efc56696657a851",
+    "units.yaml": "sha256:9e3949f0ee71168ec44684eeaf5fc1f1dbdd128be97fb0c347b802030baf9ce0",
   },
 } as const;
 
@@ -35,7 +35,7 @@ test("the dataset records the unitsdb release and generator it came from", () =>
   const { provenance } = Unitsdb;
   assert.equal(provenance.data.repository, "https://github.com/unitsml/unitsdb");
   assert.match(provenance.data.commit, /^[0-9a-f]{40}$/);
-  assert.equal(provenance.data.schema_version, "2.2.0");
+  assert.equal(provenance.data.schema_version, "2.3.0");
   // The data is pinned by its exact commit. A release tag, when the commit has
   // one, names the dataset release — its own version plane, not the schema
   // version; an untagged commit is a pinned candidate (for example a data

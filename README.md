@@ -41,7 +41,7 @@ file needs an import attribute.
 `scripts/build-dataset.rb` (run it with unitsdb-ruby loadable;
 `ruby scripts/build-dataset.rb DATA_DIR OUT` takes a unitsdb checkout,
 `npm run dataset` copies the default output into place). The current
-dataset is pinned to the unitsdb v2.2.8 release (schema 2.2.0; units carry
+dataset is pinned to the unitsdb v2.2.9 release (schema 2.3.0; units carry
 `status`, so a dated realization never wins the symbol of the unit in force).
 
 The generator refuses rather than guessing: every field the release
@@ -50,12 +50,13 @@ the YAML files must agree on one schema version. The dataset records its
 own `provenance` — data repository/commit/tag/schema version, per-file
 sha256 digests, generator digest and loader versions — exposed as
 `Unitsdb.provenance`. The tests pin the release tag, commit, per-file digests
-and collection counts to v2.2.8 and fail if the generator changes without the
+and collection counts to v2.2.9 and fail if the generator changes without the
 dataset being regenerated.
 
-Units carry the schema 2.2.0 fields `canonical_conversion` (exact
+Units carry the schema 2.3.0 fields `canonical_conversion` (exact
 factor/offset strings and root units), `root_units`, `scale_reference`
-and external `references`; the `scales` and `unit_systems` registries are
+and external `references`, and `logarithmic_conversion` (the level relation
+of the logarithmic units); the `scales` and `unit_systems` registries are
 bundled too.
 
 ## API
