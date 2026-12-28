@@ -125,6 +125,16 @@ units = db.units.map do |u|
     cch[:root_units] = cc.root_units.map { |r| unit_ref_pair(r).compact }
     h[:canonical_conversion] = cch
   end
+  if (lc = u.logarithmic_conversion)
+    if absent?(lc.base) || absent?(lc.kind) || absent?(lc.coefficient)
+      raise ProjectionError,
+            "units #{label(u)}: logarithmic_conversion requires base, kind and coefficient"
+    end
+    lch = { base: lc.base.to_s, kind: lc.kind.to_s, coefficient: lc.coefficient.to_s }
+    lch[:reference_unit] = ref_id(lc.reference_unit) if lc.reference_unit
+    lch[:reference_value] = lc.reference_value.to_s if lc.reference_value
+    h[:logarithmic_conversion] = lch
+  end
   # Schema fields beyond the original projection (additive keys).
   h[:short] = u.short
   # "historic" marks a dated realization carrying the symbol of the unit
