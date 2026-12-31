@@ -8,26 +8,26 @@ import { Unitsdb, unitNistId } from "../src/index.ts";
 // from another tag/commit (or a changed projection) must update this pin;
 // otherwise these assertions fail CI before drift ships.
 const PINNED = {
-  tag: "v2.2.10",
-  commit: "351ec628f3227f96d108bca478e51f4308b46a6b",
+  tag: "v2.2.12",
+  commit: "75613c91e1562deae2767b3331447b3222cf32b1",
   schemaVersion: "2.3.0",
   counts: {
-    units: 448,
+    units: 487,
     prefixes: 33,
-    dimensions: 93,
-    quantities: 202,
+    dimensions: 95,
+    quantities: 206,
     currencies: 178,
     scales: 5,
     unit_systems: 8,
   },
   files: {
     "currencies.yaml": "sha256:8c1a5c6409bca02967af255c9bd99ac1ab21d6373f173c7ee92f0c8db1f14c93",
-    "dimensions.yaml": "sha256:7d14b81ecf49f9471d93f4ce9c5d6f1519d2462bf155b200a4fd4c20c65d9264",
+    "dimensions.yaml": "sha256:c3e6b32464e579ed5e81d691e92415fbedd2531c5b3b634759c7876800d75714",
     "prefixes.yaml": "sha256:26cde184e53506777a82aa1011c88f7f5d6cdf314b3df49afd01a21ed7d7229c",
-    "quantities.yaml": "sha256:c53b0c81b94ef26d61a5c8d7cec1373b2f7a4f3136b12d5accab364ec649e770",
+    "quantities.yaml": "sha256:32e68f2a87ed6d909fce5fa56bfa6e33360eebed9c478fdf5b5a57a4aa94e42b",
     "scales.yaml": "sha256:3e0939f0a544ef69619c3e9717043fffcea0cedf85b45d8dbdc19b4f5bf22dd5",
     "unit_systems.yaml": "sha256:a6a1490501744402129cffb96e9bbad47952dfe7a486964c3efc56696657a851",
-    "units.yaml": "sha256:c3ef6732c1615fc86ccc8e9e9fdfef6978cd0828a9709ffe85937c826655273e",
+    "units.yaml": "sha256:0e1e7365f5527596656d550628c96e4b1153587d4cff029abaf08944e01421b9",
   },
 } as const;
 
